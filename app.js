@@ -12,7 +12,7 @@ let tasks = [
 
 // GET home route
 app.get("/", (req, res) => {
-    res.send("Welcome to DevOpsLab API!");
+    res.send("Welcome to DevOpsLab API! CI/CD Pipeline is working!");
 });
 
 // GET all tasks

@@ -10,7 +10,10 @@ test("GET / should return welcome message", async () => {
     const response = await request(app).get("/");
 
     assert.equal(response.status, 200);
-    assert.equal(response.text, "Welcome to DevOpsLab API!");
+    assert.equal(
+        response.text,
+        "Welcome to DevOpsLab API! CI/CD Pipeline is working!"
+    );
 });
 
 // Test 2: Get all tasks
