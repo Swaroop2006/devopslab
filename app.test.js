@@ -6,14 +6,13 @@ const request = require("supertest");
 const app = require("./app");
 
 // Test 1: Check the home route
-test("GET / should return welcome message", async () => {
+// Test 1: Check whether the frontend is served
+test("GET / should serve the frontend HTML page", async () => {
     const response = await request(app).get("/");
 
     assert.equal(response.status, 200);
-    assert.equal(
-        response.text,
-        "Welcome to DevOpsLab API! CI/CD Pipeline is working!"
-    );
+    assert.match(response.headers["content-type"], /text\/html/);
+    assert.match(response.text, /DevOpsLab/);
 });
 
 // Test 2: Get all tasks
@@ -54,4 +53,26 @@ test("POST /tasks should reject a missing task", async () => {
 
     assert.equal(response.status, 400);
     assert.equal(response.body.message, "Task is required");
+});
+
+
+// Test 6: Mark a task as completed
+test("PATCH /tasks/:id should mark a task as completed", async () => {
+    const response = await request(app)
+        .patch("/tasks/1")
+        .send({ completed: true });
+
+    assert.equal(response.status, 200);
+    assert.equal(response.body.id, 1);
+    assert.equal(response.body.completed, true);
+});
+
+// Test 7: Reject an invalid task ID
+test("PATCH /tasks/:id should return 404 for an invalid task", async () => {
+    const response = await request(app)
+        .patch("/tasks/999")
+        .send({ completed: true });
+
+    assert.equal(response.status, 404);
+    assert.equal(response.body.message, "Task not found");
 });
